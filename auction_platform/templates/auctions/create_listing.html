@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}List a Vehicle | AutoBid{% endblock %}
+
+{% block content %}
+<div class="listing-container">
+    <div class="form-header">
+        <h1>List Your Vehicle</h1>
+        <p>Provide accurate details to ensure your car gets the attention it deserves.</p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="listing-form">
+        {% csrf_token %}
+        
+        <div class="form-section">
+            <div class="section-title">
+                <i class="fas fa-car"></i>
+                <h3>Vehicle Specifications</h3>
+            </div>
+            <div class="form-grid">
+                {% for field in vehicle_form %}
+                    <div class="field-wrapper {% if field.name == 'description' %}full-width{% endif %}">
+                        <label>{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <span class="error-text">{{ field.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <hr class="form-divider">
+
+        <div class="form-section">
+            <div class="section-title">
+                <i class="fas fa-gavel"></i>
+                <h3>Auction Parameters</h3>
+            </div>
+            <div class="form-grid">
+                {% for field in auction_form %}
+                    <div class="field-wrapper">
+                        <label>{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <span class="error-text">{{ field.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="form-footer">
+            <p class="disclaimer">
+                By submitting, you agree to our listing terms. Your post will be reviewed by our moderators before going live.
+            </p>
+            <div class="action-buttons">
+                <a href="/" class="btn-outline">Cancel</a>
+                <button type="submit" class="btn-submit">Submit for Approval</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

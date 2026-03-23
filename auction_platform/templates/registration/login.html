@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Login | AutoBid Dashboard{% endblock %}
+
+{% block content %}
+<div class="auth-grid reverse">
+
+    <!-- FORM SIDE -->
+    <div class="auth-form-card">
+        
+        <div class="form-header-alt">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Log in to manage your active bids and listings.</p>
+        </div>
+
+        <form method="post" id="login-form" class="styled-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    
+                    <div class="input-wrapper">
+                        {{ field }}
+                        
+                        {% if 'password' in field.name|lower or 'password' in field.label|lower %}
+                            <span class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        {% endif %}
+                    </div>
+                    
+                    {% if field.errors %}
+                        <div class="error-msg">
+                            {% for error in field.errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <!-- Improved checkbox + forgot link placement -->
+            <div class="form-util d-flex justify-content-between align-items-center mt-3">
+                <label class="remember-me d-flex align-items-center mb-0 cursor-pointer">
+                    <input type="checkbox" name="remember" class="me-2">
+                    Keep me logged in
+                </label>
+            
+            </div>
+
+            <!-- Professional button -->
+            <button type="submit" class="btn-block btn-primary btn-lg mt-4">
+                Log In
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>New to AutoBid? 
+                <a href="{% url 'register' %}" class="fw-medium">Create an Account</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- IMAGE SIDE -->
+    <div class="auth-image" 
+         style="background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85');">
+        <div class="overlay-text">
+            <h3>Back in the Driver’s Seat</h3>
+            <p>Check your latest outbid notifications and upcoming auctions.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Password toggle (unchanged but cleaner)
+    document.querySelectorAll('.toggle-password').forEach(toggle => {
+        const input = toggle.parentNode.querySelector('input');
+        toggle.addEventListener('click', () => {
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            toggle.innerHTML = isPassword 
+                ? '<i class="fas fa-eye-slash"></i>' 
+                : '<i class="fas fa-eye"></i>';
+        });
+    });
+</script>
+{% endblock %}
